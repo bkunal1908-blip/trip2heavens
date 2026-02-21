@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Trip2Heavens</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100">
+  <!-- ===== ADMIN NAVIGATION ===== -->
+  <nav class="bg-gray-900 text-white px-6 py-4 fixed top-0 left-0 right-0 z-50 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">🌍 Trip2Heavens एडमिन</h1>
+    <div class="flex items-center gap-4">
+      <span class="text-sm">एडमिन उपयोगकर्ता</span>
+      <button class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-semibold transition">
+        लॉगआउट
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <div class="flex pt-16">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="w-64 bg-gray-800 text-white p-6 min-h-screen">
+      <nav class="space-y-3">
+        <a href="#dashboard" class="block px-4 py-3 rounded-lg bg-blue-600 font-semibold hover:bg-blue-700 transition">
+          📊 डैशबोर्ड
+        </a>
+        <a href="#bookings" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          📅 सभी बुकिंग
+        </a>
+        <a href="#packages" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          🎫 पैकेज प्रबंधित करें
+        </a>
+        <a href="#users" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          👥 उपयोगकर्ता
+        </a>
+        <a href="#payments" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          💳 भुगतान
+        </a>
+        <a href="#reports" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          📈 रिपोर्ट
+        </a>
+        <a href="#settings" class="block px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+          ⚙️ सेटिंग्स
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="flex-1 p-6">
+      <!-- ===== HEADER ===== -->
+      <div id="dashboard" class="mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">डैशबोर्ड अवलोकन</h2>
+
+        <!-- ===== STATS GRID ===== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <!-- Total Bookings -->
+          <div class="bg-white rounded-lg card-shadow p-6">
+            <div class="text-3xl mb-3">📅</div>
+            <p class="text-gray-600 text-sm mb-1">Total Bookings</p>
+            <p class="text-4xl font-bold text-blue-600">1,234</p>
+            <p class="text-xs text-green-600 mt-2">↑ इस महीने +12%</p>
+          </div>
+
+          <!-- Revenue -->
+          <div class="bg-white rounded-lg card-shadow p-6">
+            <div class="text-3xl mb-3">💰</div>
+            <p class="text-gray-600 text-sm mb-1">कुल राजस्व</p>
+            <p class="text-4xl font-bold text-green-600">₹1,96,53,600</p>
+            <p class="text-xs text-green-600 mt-2">↑ इस महीने +8%</p>
+          </div>
+
+          <!-- Active Users -->
+          <div class="bg-white rounded-lg card-shadow p-6">
+            <div class="text-3xl mb-3">👥</div>
+            <p class="text-gray-600 text-sm mb-1">सक्रिय उपयोगकर्ता</p>
+            <p class="text-4xl font-bold text-purple-600">892</p>
+            <p class="text-xs text-green-600 mt-2">↑ इस हफ्ते +5%</p>
+          </div>
+
+          <!-- Pending Confirmations -->
+          <div class="bg-white rounded-lg card-shadow p-6">
+            <div class="text-3xl mb-3">⏳</div>
+            <p class="text-gray-600 text-sm mb-1">लंबित पुष्टिकरण</p>
+            <p class="text-4xl font-bold text-orange-600">47</p>
+            <p class="text-xs text-red-600 mt-2">ध्यान की आवश्यकता है</p>
+          </div>
+        </div>
+
+        <!-- ===== BOOKINGS TABLE ===== -->
+        <div id="bookings" class="bg-white rounded-lg card-shadow mb-8">
+          <div class="p-6 border-b flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-gray-800">Recent Bookings</h3>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold text-sm">
+              + New Booking
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b">
+                <tr>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Booking ID</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Customer</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Package</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Amount</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Date</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-3 text-sm text-gray-800">BK-2026-0001</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">John Doe</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">Paris Tour</td>
+                  <td class="px-6 py-3 text-sm font-bold text-blue-600">$1,999</td>
+                  <td class="px-6 py-3 text-sm">
+                    <span class="badge badge-success">Confirmed</span>
+                  </td>
+                  <td class="px-6 py-3 text-sm text-gray-600">2026-02-15</td>
+                  <td class="px-6 py-3 text-sm">
+                    <button class="text-blue-600 hover:underline mr-3">View</button>
+                    <button class="text-red-600 hover:underline">Delete</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-3 text-sm text-gray-800">BK-2026-0002</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">Sarah Smith</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">Tokyo Tour</td>
+                  <td class="px-6 py-3 text-sm font-bold text-blue-600">$2,499</td>
+                  <td class="px-6 py-3 text-sm">
+                    <span class="badge badge-primary">Pending</span>
+                  </td>
+                  <td class="px-6 py-3 text-sm text-gray-600">2026-02-18</td>
+                  <td class="px-6 py-3 text-sm">
+                    <button class="text-blue-600 hover:underline mr-3">View</button>
+                    <button class="text-red-600 hover:underline">Delete</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-3 text-sm text-gray-800">BK-2026-0003</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">Mike Johnson</td>
+                  <td class="px-6 py-3 text-sm text-gray-800">Bali Tour</td>
+                  <td class="px-6 py-3 text-sm font-bold text-blue-600">$1,299</td>
+                  <td class="px-6 py-3 text-sm">
+                    <span class="badge badge-success">Confirmed</span>
+                  </td>
+                  <td class="px-6 py-3 text-sm text-gray-600">2026-02-12</td>
+                  <td class="px-6 py-3 text-sm">
+                    <button class="text-blue-600 hover:underline mr-3">View</button>
+                    <button class="text-red-600 hover:underline">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-6 border-t text-center">
+            <button class="text-blue-600 hover:underline font-semibold">
+              View All Bookings
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== PACKAGES MANAGEMENT ===== -->
+        <div id="packages" class="bg-white rounded-lg card-shadow mb-8">
+          <div class="p-6 border-b flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-gray-800">पैकेज प्रबंधित करें</h3>
+            <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition font-semibold text-sm">
+              + पैकेज जोड़ें
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b">
+                <tr>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">पैकेज नाम</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">अवधि</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">मूल्य</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">बुकिंग</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">स्थिति</th>
+                  <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">कार्य</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-3 text-sm text-gray-800">पेरिस: प्यार का शहर</td>
+                  <td class="px-6 py-3 text-sm text-gray-600">7 दिन</td>
+                  <td class="px-6 py-3 text-sm font-bold">₹1,64,000</td>
+                  <td class="px-6 py-3 text-sm text-gray-600">234</td>
+                  <td class="px-6 py-3 text-sm">
+                    <span class="badge badge-success">सक्रिय</span>
+                  </td>
+                  <td class="px-6 py-3 text-sm">
+                    <button class="text-blue-600 hover:underline mr-3">संपादित करें</button>
+                    <button class="text-red-600 hover:underline">हटाएं</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-3 text-sm text-gray-800">टोक्यो: आधुनिक चमत्कार</td>
+                  <td class="px-6 py-3 text-sm text-gray-600">10 दिन</td>
+                  <td class="px-6 py-3 text-sm font-bold">₹2,05,000</td>
+                  <td class="px-6 py-3 text-sm text-gray-600">189</td>
+                  <td class="px-6 py-3 text-sm">
+                    <span class="badge badge-success">सक्रिय</span>
+                  </td>
+                  <td class="px-6 py-3 text-sm">
+                    <button class="text-blue-600 hover:underline mr-3">संपादित करें</button>
+                    <button class="text-red-600 hover:underline">हटाएं</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== REVENUE CHART PLACEHOLDER ===== -->
+        <div id="reports" class="bg-white rounded-lg card-shadow p-6">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">राजस्व प्रवृत्तियां</h3>
+          <div class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+            <p class="text-gray-500">विश्लेषण चार्ट - चार्ट लाइब्रेरी के साथ एकीकरण की सिफारिश की जाती है</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/main.js"></script>
+</body>
+</html>

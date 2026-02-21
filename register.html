@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Trip2Heavens</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-blue-800 min-h-screen flex items-center justify-center p-4">
+  <!-- ===== REGISTER CONTAINER ===== -->
+  <div class="w-full max-w-md">
+    <!-- ===== LOGO/HEADER ===== -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-white mb-2">🌍 Trip2Heavens</h1>
+      <p class="text-blue-100 text-lg">Start Your Adventure Today</p>
+    </div>
+
+    <!-- ===== REGISTER FORM ===== -->
+    <form 
+      id="registerForm"
+      action="register.php" 
+      method="POST" 
+      class="bg-white rounded-lg card-shadow overflow-hidden p-8"
+    >
+      <!-- ===== TITLE ===== -->
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Create Account</h2>
+      <p class="text-gray-600 mb-6">Join thousands of happy travelers</p>
+
+      <!-- ===== FULL NAME FIELD ===== -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">
+          Full Name
+        </label>
+        <input 
+          type="text" 
+          name="fullName" 
+          placeholder="जॉन डो" 
+          required
+          class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-600 transition"
+        >
+      </div>
+
+      <!-- ===== EMAIL FIELD ===== -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">
+          Email Address
+        </label>
+        <input 
+          type="email" 
+          name="email" 
+          placeholder="आपका@email.com" 
+          required
+          class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-600 transition"
+        >
+      </div>
+
+      <!-- ===== PHONE FIELD ===== -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">
+          Phone Number
+        </label>
+        <input 
+          type="tel" 
+          name="phone" 
+          placeholder="+1 (555) 123-4567" 
+          required
+          class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-600 transition"
+        >
+      </div>
+
+      <!-- ===== PASSWORD FIELD ===== -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">
+          Password
+        </label>
+        <input 
+          type="password" 
+          id="password"
+          name="password" 
+          placeholder="••••••••" 
+          required
+          class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-600 transition"
+        >
+        <p class="text-xs text-gray-600 mt-1">
+          At least 8 characters with uppercase, lowercase, and numbers
+        </p>
+      </div>
+
+      <!-- ===== CONFIRM PASSWORD FIELD ===== -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">
+          Confirm Password
+        </label>
+        <input 
+          type="password" 
+          id="confirmPassword"
+          name="confirmPassword" 
+          placeholder="••••••••" 
+          required
+          class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-600 transition"
+        >
+      </div>
+
+      <!-- ===== TERMS & CONDITIONS ===== -->
+      <div class="mb-6">
+        <label class="flex items-start cursor-pointer">
+          <input 
+            type="checkbox" 
+            name="terms" 
+            required
+            class="mt-1 w-4 h-4 rounded cursor-pointer"
+          >
+          <span class="ml-2 text-sm text-gray-700">
+            I agree to Trip2Heavens' 
+            <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and 
+            <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+          </span>
+        </label>
+      </div>
+
+      <!-- ===== MARKETING CHECKBOX ===== -->
+      <div class="mb-6">
+        <label class="flex items-start cursor-pointer">
+          <input 
+            type="checkbox" 
+            name="newsletter" 
+            class="mt-1 w-4 h-4 rounded cursor-pointer"
+          >
+          <span class="ml-2 text-sm text-gray-700">
+            Send me exclusive travel deals and updates
+          </span>
+        </label>
+      </div>
+
+      <!-- ===== SIGN UP BUTTON ===== -->
+      <button 
+        type="submit" 
+        class="w-full btn-primary bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-bold text-lg transition mb-4"
+      >
+        Create Account
+      </button>
+
+      <!-- ===== DIVIDER ===== -->
+      <div class="flex items-center mb-4">
+        <div class="flex-1 border-t border-gray-300"></div>
+        <span class="px-2 text-gray-500 text-sm">or
+        <div class="flex-1 border-t border-gray-300"></div>
+      </div>
+
+      <!-- ===== SOCIAL SIGNUP ===== -->
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <button 
+          type="button" 
+          class="border-2 border-gray-300 text-gray-700 py-2 rounded-lg hover:border-blue-600 hover:text-blue-600 font-semibold transition text-sm"
+        >
+          Google
+        </button>
+        <button 
+          type="button" 
+          class="border-2 border-gray-300 text-gray-700 py-2 rounded-lg hover:border-blue-600 hover:text-blue-600 font-semibold transition text-sm"
+        >
+          Facebook
+        </button>
+      </div>
+
+      <!-- ===== LOGIN LINK ===== -->
+      <div class="text-center">
+        <p class="text-gray-700">
+          Already have an account? 
+          <a href="login.html" class="text-blue-600 font-bold hover:text-blue-700">
+            Sign in here
+          </a>
+        </p>
+      </div>
+    </form>
+
+    <!-- ===== BENEFITS ===== -->
+    <div class="mt-6 bg-white bg-opacity-10 backdrop-blur rounded-lg p-4">
+      <p class="text-white text-sm mb-3">✓ Benefits of signing up:</p>
+      <ul class="text-blue-100 text-xs space-y-1">
+        <li>✓ Early access to exclusive deals</li>
+        <li>✓ Save your favorite packages</li>
+        <li>✓ Quick checkout on future bookings</li>
+        <li>✓ Earn loyalty rewards points</li>
+      </ul>
+    </div>
+
+    <!-- ===== BACK TO HOME ===== -->
+    <div class="mt-4 text-center">
+      <a href="index.html" class="text-blue-100 hover:text-white font-semibold transition">
+        ← Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip2Heavens - Your Journey Starts Here</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white">
+  <!-- ===== DESKTOP NAVIGATION ===== -->
+  <nav class="desktop-nav hidden md:flex bg-white shadow-md">
+    <div class="desktop-nav-logo text-2xl font-bold">✈️ Trip2Heavens</div>
+    <ul class="desktop-nav-links hidden md:flex">
+      <li><a href="index.html" class="active hover:text-blue-600">🏠 Home</a></li>
+      <li><a href="packages.html" class="hover:text-blue-600">🎫 Packages</a></li>
+      <li><a href="booking.html" class="hover:text-blue-600">🛫 Bookings</a></li>
+      <li><a href="dashboard.html" class="hover:text-blue-600">👤 Dashboard</a></li>
+      <li><a href="login.html" class="hover:text-blue-600">🔐 Login</a></li>
+    </ul>
+    <a href="register.html" class="btn-primary bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">📝 Sign Up</a>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16 md:py-24">
+      <div class="container max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          🌏 Discover Your Next Adventure
+        </h1>
+        <p class="text-lg md:text-xl mb-8 opacity-95">
+          Explore the world's most beautiful destinations with Trip2Heavens
+        </p>
+
+        <!-- ===== SEARCH BAR ===== -->
+        <form id="searchForm" class="bg-white rounded-xl p-6 shadow-lg">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">
+                Destination
+              </label>
+              <input 
+                type="text" 
+                id="destination" 
+                name="destination" 
+                placeholder="Where to?" 
+                required
+                class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-600"
+              >
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">
+                Check In
+              </label>
+              <input 
+                type="date" 
+                id="checkIn" 
+                name="checkIn" 
+                required
+                class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-600"
+              >
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2">
+                Check Out
+              </label>
+              <input 
+                type="date" 
+                id="checkOut" 
+                name="checkOut" 
+                required
+                class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-600"
+              >
+            </div>
+            <div class="flex items-end">
+              <button 
+                type="submit" 
+                class="w-full btn-primary bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PACKAGES ===== -->
+    <section class="py-20 px-4">
+      <div class="container max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            🎯 Popular Packages
+          </h2>
+          <p class="text-lg text-gray-600">
+            Handcrafted destinations for unforgettable experiences
+          </p>
+        </div>
+
+        <!-- ===== FEATURED PACKAGES GRID ===== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Package 1 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="Paris" data-price="1999" data-duration="7">
+            <img 
+              src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" 
+              alt="Paris" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                Paris: City of Love
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Experience the magic of Paris with guided tours to the Eiffel Tower, Louvre Museum, and romantic Seine river cruises.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹1,64,000</span>
+                <span class="text-sm text-gray-500">7 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('paris-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 2 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="Tokyo" data-price="2499" data-duration="10">
+            <img 
+              src="https://images.unsplash.com/photo-1540959375944-7049f642e9b5?w=500&h=300&fit=crop" 
+              alt="Tokyo" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                Tokyo: Modern Marvels
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Immerse yourself in Japan's vibrant capital with temples, markets, and cutting-edge technology experiences.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹2,05,000</span>
+                <span class="text-sm text-gray-500">10 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('tokyo-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="New York" data-price="1799" data-duration="6">
+            <img 
+              src="https://images.unsplash.com/photo-1494145904049-0dca59b4bbad?w=500&h=300&fit=crop" 
+              alt="New York" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                New York: The City that Never Sleeps
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Discover Broadway, Central Park, Times Square, and world-class museums in the heart of Manhattan.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹1,47,000</span>
+                <span class="text-sm text-gray-500">6 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('newyork-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 4 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="Bali" data-price="1299" data-duration="5">
+            <img 
+              src="https://images.unsplash.com/photo-1537225228614-b19ebf6fc76d?w=500&h=300&fit=crop" 
+              alt="Bali" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                Bali: Tropical Paradise
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Relax on pristine beaches, visit ancient temples, and experience the beauty of Bali's culture and nature.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹1,06,000</span>
+                <span class="text-sm text-gray-500">5 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('bali-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 5 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="Dubai" data-price="1899" data-duration="8">
+            <img 
+              src="https://images.unsplash.com/photo-1512453909779-5566ad38af75?w=500&h=300&fit=crop" 
+              alt="Dubai" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                Dubai: Luxury & Desert
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Experience luxury shopping, desert safaris, and iconic skyscrapers in the jewel of the UAE.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹1,56,000</span>
+                <span class="text-sm text-gray-500">8 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('dubai-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package 6 -->
+          <div class="package-card card-shadow overflow-hidden" data-destination="Sydney" data-price="2199" data-duration="9">
+            <img 
+              src="https://images.unsplash.com/photo-1506973404872-a4a1b26fbf15?w=500&h=300&fit=crop" 
+              alt="Sydney" 
+              class="package-card-image w-full h-48 object-cover"
+            >
+            <div class="package-card-body p-6">
+              <h3 class="package-card-title text-xl font-semibold text-gray-800 mb-2">
+                Sydney: Harbour Beauty
+              </h3>
+              <p class="package-card-description text-gray-600 mb-3">
+                Visit the iconic Opera House, Bondi Beach, and explore Australia's stunning coastal landscapes.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="package-card-price text-2xl font-bold text-blue-600">₹1,80,000</span>
+                <span class="text-sm text-gray-500">9 Days</span>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  onclick="addToCart('sydney-001')" 
+                  class="flex-1 btn-primary bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+                >
+                  Book Now
+                </button>
+                <button 
+                  class="flex-1 btn-secondary border-2 border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Button -->
+        <div class="text-center mt-12">
+          <a 
+            href="packages.html" 
+            class="inline-block btn-primary bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 font-semibold"
+          >
+            Explore All Packages
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="py-16 px-4 bg-gray-50">
+      <div class="container max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+          😊 Why Choose Trip2Heavens?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Feature 1 -->
+          <div class="bg-white rounded-lg p-8 text-center shadow-sm hover:shadow-lg transition">
+            <div class="text-4xl mb-4">✈️</div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">💰 Best Price Guarantee</h3>
+            <p class="text-gray-600">Find the lowest rates in the industry</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="bg-white rounded-lg p-8 text-center shadow-sm hover:shadow-lg transition">
+            <div class="text-4xl mb-4">🛡️</div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">🔒 Secure Booking</h3>
+            <p class="text-gray-600">Your safety and privacy are our priority</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="bg-white rounded-lg p-8 text-center shadow-sm hover:shadow-lg transition">
+            <div class="text-4xl mb-4">🎯</div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">📞 Expert Support</h3>
+            <p class="text-gray-600">24/7 customer support for your peace of mind</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="bg-white rounded-lg p-8 text-center shadow-sm hover:shadow-lg transition">
+            <div class="text-4xl mb-4">⭐</div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">⭐ Trusted Reviews</h3>
+            <p class="text-gray-600">Read authentic reviews from thousands of travelers</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="py-16 px-4 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+      <div class="container max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">🚀 Ready to Travel?</h2>
+        <p class="text-lg mb-8 opacity-95">
+          Create an account and start planning your dream vacation today
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a 
+            href="packages.html" 
+            class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition"
+          >
+            🎫 Browse Packages
+          </a>
+          <a 
+            href="register.html" 
+            class="inline-block bg-transparent border-2 border-white text-white font-semibold px-8 py-3 rounded-lg hover:bg-white hover:text-blue-600 transition"
+          >
+            Sign Up Free
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer bg-gray-900 text-white py-16 px-4">
+    <div class="container max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <!-- About -->
+        <div class="footer-section">
+          <h3 class="text-lg font-semibold mb-4">🌍 Trip2Heavens</h3>
+          <p class="text-gray-400">Your trusted travel companion for unforgettable adventures around the world.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-blue-400">Home</a></li>
+            <li><a href="packages.html" class="text-gray-400 hover:text-blue-400">Packages</a></li>
+            <li><a href="booking.html" class="text-gray-400 hover:text-blue-400">Bookings</a></li>
+            <li><a href="dashboard.html" class="text-gray-400 hover:text-blue-400">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Help Center</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Contact Us</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">FAQs</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Terms of Service</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Cookie Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-400">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom border-t border-gray-700 pt-8 text-center text-gray-400">
+        <p>&copy; 2026 Trip2Heavens. All rights reserved. | Made with ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MOBILE NAVIGATION ===== -->
+  <nav class="mobile-nav md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-300 z-40 shadow-lg">
+    <a href="index.html" class="mobile-nav-item active flex flex-col items-center gap-1 py-2 text-blue-600">
+      <span class="text-2xl">🏠</span>
+      <span class="text-xs font-semibold">Home</span>
+    </a>
+    <a href="packages.html" class="mobile-nav-item flex flex-col items-center gap-1 py-2 hover:text-blue-600">
+      <span class="text-2xl">🎫</span>
+      <span class="text-xs font-semibold">Packages</span>
+    </a>
+    <a href="booking.html" class="mobile-nav-item flex flex-col items-center gap-1 py-2 hover:text-blue-600">
+      <span class="text-2xl">🛫</span>
+      <span class="text-xs font-semibold">Book</span>
+    </a>
+    <a href="dashboard.html" class="mobile-nav-item flex flex-col items-center gap-1 py-2 hover:text-blue-600">
+      <span class="text-2xl">👤</span>
+      <span class="text-xs font-semibold">Profile</span>
+    </a>
+  </nav>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/main.js"></script>
+</body>
+</html>
